@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontario Energy Risk Model</title>
+<meta name="description" content="Tomorrow's electricity demand in Ontario, hour by hour, with a range that says how unsure the model is.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2314283c'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23b6d5f8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f3f6f9; --panel: #ffffff; --ink: #14283c; --soft: #55677a; --line: #d9e1e9;
+  --band: #b6d5f8; --mid: #2370cd; --real: #d95a1a; --base: #8796a5; --miss: #d95a1a;
+  --cell: #cfe0f2; --cell1: #f6c3a4; --cell2: #ec8a55; --cell3: #c94d10;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101c28; --panel: #172635; --ink: #e8eef4; --soft: #9fb0c0; --line: #2b3d4f;
+    --band: #234a78; --mid: #6aabf1; --real: #f08148; --base: #8193a5; --miss: #f08148;
+    --cell: #2a435c; --cell1: #7d452a; --cell2: #bb5f2f; --cell3: #f08148;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.5 Barlow, "Segoe UI", sans-serif; }
+main { max-width: 1060px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font: 600 clamp(34px, 6vw, 58px)/1.02 "Barlow Condensed", Barlow, sans-serif; margin: 0 0 12px; max-width: 18ch; }
+h2 { font: 600 27px/1.15 "Barlow Condensed", Barlow, sans-serif; margin: 0 0 6px; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.soft { color: var(--soft); }
+section { margin-top: 40px; }
+.panel { background: var(--panel); border-top: 3px solid var(--ink); padding: 20px; margin-top: 28px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+button { font: 600 16px Barlow, sans-serif; color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 4px; padding: 9px 14px; min-height: 44px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button.main { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+:focus-visible { outline: 3px solid var(--mid); outline-offset: 2px; }
+#day { font: 600 27px/1.15 "Barlow Condensed", Barlow, sans-serif; }
+#says { min-height: 52px; margin: 10px 0 4px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--soft); }
+.key i { display: inline-block; width: 20px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.key i.area { height: 13px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font: 400 13px Barlow, sans-serif; fill: var(--soft); }
+#chart { position: relative; touch-action: pan-y; }
+#tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: var(--panel); font-size: 14px; line-height: 1.4; padding: 8px 10px; border-radius: 4px; white-space: nowrap; }
+#tip[hidden] { display: none; }
+#year { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px 26px; margin-top: 18px; }
+.month { font-size: 14px; color: var(--soft); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 4px; }
+.days button { min-height: 0; padding: 0; border: 0; border-radius: 1px; aspect-ratio: 1; background: var(--cell); position: relative; }
+.days button[data-n="1"] { background: var(--cell1); } .days button[data-n="2"] { background: var(--cell2); } .days button[data-n="3"] { background: var(--cell3); }
+.days button[aria-current="true"] { z-index: 1; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--ink); }
+.scale span { display: inline-block; margin-right: 14px; font-size: 15px; } .scale i { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; }
+input[type=range] { width: 100%; accent-color: var(--ink); height: 32px; }
+.costs { display: grid; gap: 10px; margin-top: 14px; }
+.cost { display: grid; grid-template-columns: 190px 1fr 96px; gap: 12px; align-items: center; }
+.cost div { height: 16px; } .cost b { display: block; height: 100%; background: var(--base); border-radius: 0 4px 4px 0; transition: width .2s; }
+.cost.best b { background: var(--mid); } .cost.best { font-weight: 600; }
+.cost span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 15px; color: var(--soft); }
+a { color: inherit; }
+@media (max-width: 620px) { #year { grid-template-columns: repeat(3, 1fr); gap: 16px 18px; } .cost { grid-template-columns: 1fr 86px; } .cost div { grid-row: 2; grid-column: 1 / -1; } .panel { padding: 16px 14px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>How much power will Ontario need tomorrow?</h1>
+  <p>Each forecast gives a low, a middle and a high value for every hour. The model was not trained on any day of <span class="y"></span>, so you can check how it did.</p>
+
+  <div class="panel">
+    <div class="bar">
+      <div id="day" aria-live="polite"></div>
+      <div class="bar">
+        <button id="prev" aria-label="Day before">Back</button>
+        <button id="next" aria-label="Next day">Next</button>
+        <button id="random">Random day</button>
+        <button id="show" class="main">Show what happened</button>
+      </div>
+    </div>
+    <p id="says" aria-live="polite"></p>
+    <div id="chart"><div id="tip" hidden></div></div>
+    <div class="key">
+      <span><i class="area" style="background:var(--band)"></i>Range</span>
+      <span><i style="background:var(--mid)"></i>Middle guess</span>
+      <span><i style="background:var(--base)"></i>Same hour last week</span>
+      <span id="realkey" hidden><i style="background:var(--real)"></i>What really happened</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>Does the range hold?</h2>
+    <p>The range is built to be right 8 hours out of 10. In <span class="y"></span>, real demand landed inside it <strong id="held"></strong> of the time. Darker days are the ones where it broke. Pick one to see why.</p>
+    <p class="scale soft"><span><i style="background:var(--cell)"></i>0 to 4 hours outside</span><span><i style="background:var(--cell1)"></i>5 to 9</span><span><i style="background:var(--cell2)"></i>10 to 14</span><span><i style="background:var(--cell3)"></i>15 or more</span></p>
+    <div id="year"></div>
+  </section>
+
+  <section>
+    <h2>Which guess should you plan with?</h2>
+    <p>That depends on which mistake hurts more. Say each unit of power you bought and did not need costs $25. Move the slider to set the cost of each unit you are short. These prices are made up.</p>
+    <label for="ratio">Being short costs <strong id="short"></strong> for each MWh</label>
+    <input id="ratio" type="range" min="1" max="20" value="4">
+    <div class="costs" id="costs" aria-live="polite"></div>
+    <p class="soft" id="costsays" style="margin-top:14px"></p>
+  </section>
+
+  <footer>
+    <p>The range shown here uses the temperature that really happened that day. A real forecast would use a predicted temperature and do a little worse. The README has both versions. Hours are Eastern Standard Time all year, so in summer they read one hour behind your clock.</p>
+    <p>Demand from the <a href="https://reports-public.ieso.ca/public/Demand/">IESO</a>. Temperature from <a href="https://climate.weather.gc.ca/">Environment and Climate Change Canada</a>. Student project by Julian Munoz. Not for planning a real grid. <a href="https://github.com/JulianMunozCarrera/ontario-energy-risk-model">Code</a></p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script>
+const D = window.DATA, $ = id => document.getElementById(id);
+const start = new Date(D.start + "Z"), DAY = 864e5, days = Math.floor(D.real.length / 24);
+const dateOf = d => new Date(start.getTime() + d * DAY);
+const name = d => dateOf(d).toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const gw = v => (v / 1000).toFixed(1);
+const clock = h => new Date(Date.UTC(2000, 0, 1, h)).toLocaleTimeString("en-US", { hour: "numeric", timeZone: "UTC" });
+document.querySelectorAll(".y").forEach(e => e.textContent = start.getUTCFullYear());
+
+const outside = [], mean = [];
+for (let d = 0; d < days; d++) {
+  let n = 0, t = 0;
+  for (let i = d * 24; i < d * 24 + 24; i++) { if (D.real[i] !== null && (D.real[i] < D.low[i] || D.real[i] > D.high[i])) n++; t += D.temp[i]; }
+  outside.push(n); mean.push(t / 24);
+}
+let day = mean.indexOf(Math.max(...mean)), shown = false;
+
+function draw() {
+  const a = day * 24, idx = [...Array(24).keys()].filter(h => D.real[a + h] !== null);
+  const small = innerWidth < 620, W = small ? 380 : 980, H = small ? 280 : 340, L = 42, R = 8, T = 14, B = 28;
+  const all = idx.flatMap(h => [D.low[a + h], D.high[a + h], D.base[a + h], D.real[a + h]]);
+  const lo = Math.floor(Math.min(...all) / 1000) * 1000, hi = Math.ceil(Math.max(...all) / 1000) * 1000;
+  const x = h => L + (W - L - R) * h / 23, y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const line = (key, color, w) => `<path d="M${idx.map(h => x(h).toFixed(1) + " " + y(D[key][a + h]).toFixed(1)).join("L")}" fill="none" stroke="var(--${color})" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const step = hi - lo > 8000 ? 2000 : 1000;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly demand for ${name(day)}">`;
+  for (let v = lo; v <= hi; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v / 1000}</text>`;
+  for (let h = 0; h < 24; h += small ? 6 : 3) s += `<text x="${x(h)}" y="${H - 6}" text-anchor="${h ? "middle" : "start"}">${clock(h)}</text>`;
+  s += `<text x="${L}" y="6">GW</text>`;
+  s += `<path d="M${idx.map(h => x(h) + " " + y(D.high[a + h])).join("L")}L${idx.slice().reverse().map(h => x(h) + " " + y(D.low[a + h])).join("L")}Z" fill="var(--band)"/>`;
+  s += line("base", "base", 1.5) + line("mid", "mid", 2.5);
+  if (shown) s += line("real", "real", 3);
+  s += `<line id="hair" y1="${T}" y2="${H - B}" stroke="var(--ink)" visibility="hidden"/></svg>`;
+  const box = $("chart"), tip = $("tip"); box.innerHTML = s; box.append(tip); tip.hidden = true;
+  box.onpointermove = box.onpointerdown = e => {
+    const r = box.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
+    const h = Math.max(0, Math.min(23, Math.round((px - L) / (W - L - R) * 23))), i = a + h;
+    if (D.real[i] === null) return;
+    const hair = $("hair"); hair.setAttribute("x1", x(h)); hair.setAttribute("x2", x(h)); hair.setAttribute("visibility", "visible");
+    tip.hidden = false;
+    tip.innerHTML = `${clock(h)}, ${D.temp[i]} °C<br>Range ${gw(D.low[i])} to ${gw(D.high[i])} GW<br>Middle ${gw(D.mid[i])} GW${shown ? `<br>Real ${gw(D.real[i])} GW` : ""}`;
+    const left = x(h) / W * r.width; tip.style.left = (left > r.width / 2 ? left - tip.offsetWidth - 10 : left + 10) + "px";
+  };
+  box.onpointerleave = () => { tip.hidden = true; $("hair").setAttribute("visibility", "hidden"); };
+
+  const peak = idx.reduce((p, h) => D.mid[a + h] > D.mid[a + p] ? h : p, idx[0]);
+  $("day").textContent = name(day);
+  if (shown) {
+    const real = idx.reduce((p, h) => D.real[a + h] > D.real[a + p] ? h : p, idx[0]), n = outside[day];
+    $("says").textContent = `Demand peaked at ${gw(D.real[a + real])} GW around ${clock(real)}. ` + (n === 0 ? "Every hour landed inside the range." : `${n} of ${idx.length} hours landed outside the range.`);
+  } else $("says").textContent = `The model expected a peak near ${clock(peak)}, somewhere between ${gw(D.low[a + peak])} and ${gw(D.high[a + peak])} GW.`;
+  $("show").textContent = shown ? "Hide what happened" : "Show what happened";
+  $("realkey").hidden = !shown;
+  document.querySelectorAll(".days button").forEach(b => b.setAttribute("aria-current", +b.dataset.d === day));
+}
+const go = (d, show) => { day = (d + days) % days; shown = show; draw(); };
+$("show").onclick = () => go(day, !shown);
+$("next").onclick = () => go(day + 1, false);
+$("prev").onclick = () => go(day - 1, false);
+$("random").onclick = () => go(Math.floor(Math.random() * days), false);
+
+let html = "", last = -1;
+for (let d = 0; d < days; d++) {
+  const m = dateOf(d).getUTCMonth();
+  if (m !== last) { html += (last < 0 ? "" : "</div></div>") + `<div class="month">${dateOf(d).toLocaleDateString("en-CA", { month: "short", timeZone: "UTC" })}<div class="days">`; last = m; }
+  const n = outside[d], first = dateOf(d).getUTCDate() === 1 ? ` style="grid-column-start:${dateOf(d).getUTCDay() + 1}"` : ""; html += `<button${first} data-d="${d}" data-n="${n > 14 ? 3 : n > 9 ? 2 : n > 4 ? 1 : 0}" aria-label="${name(d)}, ${n} hours outside the range" title="${name(d)}: ${n} hours outside"></button>`;
+}
+$("year").innerHTML = html + "</div></div>";
+$("year").onclick = e => { if (e.target.dataset.d) { go(+e.target.dataset.d, true); $("day").scrollIntoView({ block: "center" }); } };
+const hours = D.real.filter(v => v !== null).length;
+$("held").textContent = (100 * (1 - outside.reduce((a, b) => a + b, 0) / hours)).toFixed(1) + "%";
+
+const choices = { base: "Same hour last week", mid: "Middle guess", high: "High value" }, gaps = {};
+for (const k in choices) { let up = 0, down = 0; D.real.forEach((v, i) => { if (v !== null) { const g = v - D[k][i]; g > 0 ? up += g : down -= g; } }); gaps[k] = [up, down]; }
+function costs() {
+  const r = +$("ratio").value, total = Object.fromEntries(Object.entries(gaps).map(([k, [u, d]]) => [k, 25 * (u * r + d)]));
+  const worst = Math.max(...Object.values(total)), best = Object.keys(total).reduce((a, b) => total[a] < total[b] ? a : b);
+  $("short").textContent = "$" + 25 * r;
+  $("costs").innerHTML = Object.entries(choices).map(([k, label]) => `<div class="cost ${k === best ? "best" : ""}"><span>${label}</span><div><b style="width:${100 * total[k] / worst}%"></b></div><span>$${Math.round(total[k] / 1e6)}M</span></div>`).join("");
+  $("costsays").textContent = `With these prices, planning with the ${choices[best].toLowerCase()} is cheapest over the year.`;
+}
+$("ratio").oninput = costs; costs(); draw(); addEventListener("resize", draw);
+</script>
+</body>
+</html>
