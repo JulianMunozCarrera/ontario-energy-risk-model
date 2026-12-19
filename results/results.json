@@ -1,0 +1,952 @@
+{
+  "hours": {
+    "train": 52381,
+    "tune": 8784,
+    "test": 8757,
+    "extra": 8424
+  },
+  "first_hour": "2018-01-01 00:00:00",
+  "last_hour": "2026-12-18 00:00:00",
+  "data_checks": {
+    "demand": [
+      {
+        "year": 2018,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2019,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2020,
+        "expected": 8784,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2021,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2022,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2023,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2024,
+        "expected": 8784,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2025,
+        "expected": 8760,
+        "missing": 1,
+        "doubled": 0,
+        "blank": 0
+      },
+      {
+        "year": 2026,
+        "expected": 8425,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      }
+    ],
+    "weather_toronto": [
+      {
+        "year": 2018,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 3
+      },
+      {
+        "year": 2019,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 1
+      },
+      {
+        "year": 2020,
+        "expected": 8784,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 1
+      },
+      {
+        "year": 2021,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 2
+      },
+      {
+        "year": 2022,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 10
+      },
+      {
+        "year": 2023,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 1
+      },
+      {
+        "year": 2024,
+        "expected": 8784,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 1
+      },
+      {
+        "year": 2025,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 1
+      },
+      {
+        "year": 2026,
+        "expected": 8424,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 0
+      }
+    ],
+    "weather_ottawa": [
+      {
+        "year": 2018,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 4
+      },
+      {
+        "year": 2019,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 3
+      },
+      {
+        "year": 2020,
+        "expected": 8784,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 5
+      },
+      {
+        "year": 2021,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 4
+      },
+      {
+        "year": 2022,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 9
+      },
+      {
+        "year": 2023,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 2
+      },
+      {
+        "year": 2024,
+        "expected": 8784,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 3
+      },
+      {
+        "year": 2025,
+        "expected": 8760,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 3
+      },
+      {
+        "year": 2026,
+        "expected": 8424,
+        "missing": 0,
+        "doubled": 0,
+        "blank": 3
+      }
+    ]
+  },
+  "average_demand_by_year": {
+    "2018": 15689.1034,
+    "2019": 15422.5405,
+    "2020": 15052.9854,
+    "2021": 15279.0194,
+    "2022": 15704.3225,
+    "2023": 15654.1922,
+    "2024": 15985.5614,
+    "2025": 16621.4746,
+    "2026": 16752.7697
+  },
+  "tuning": [
+    {
+      "model": "baseline",
+      "version": "",
+      "weather": false,
+      "settings": {},
+      "mw": 1228.7513,
+      "percent": 7.5314,
+      "bias_mw": 14.1707
+    },
+    {
+      "model": "linear",
+      "version": "first",
+      "weather": false,
+      "settings": {},
+      "mw": 830.3372,
+      "percent": 5.093,
+      "bias_mw": 203.7596
+    },
+    {
+      "model": "trees",
+      "version": "first",
+      "weather": false,
+      "settings": {
+        "max_iter": 300,
+        "max_leaf_nodes": 31
+      },
+      "mw": 857.2574,
+      "percent": 5.1982,
+      "bias_mw": 259.3366
+    },
+    {
+      "model": "linear",
+      "version": "second",
+      "weather": false,
+      "settings": {},
+      "mw": 890.5797,
+      "percent": 5.5293,
+      "bias_mw": -16.7573
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": false,
+      "settings": {
+        "max_iter": 300,
+        "max_leaf_nodes": 31
+      },
+      "mw": 795.6928,
+      "percent": 4.9289,
+      "bias_mw": -51.9242
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": false,
+      "settings": {
+        "max_iter": 600,
+        "max_leaf_nodes": 31
+      },
+      "mw": 800.9778,
+      "percent": 4.961,
+      "bias_mw": -53.4328
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": false,
+      "settings": {
+        "max_iter": 600,
+        "max_leaf_nodes": 63
+      },
+      "mw": 813.263,
+      "percent": 5.0297,
+      "bias_mw": -53.7338
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": false,
+      "settings": {
+        "max_iter": 1000,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.03
+      },
+      "mw": 795.084,
+      "percent": 4.923,
+      "bias_mw": -54.905
+    },
+    {
+      "model": "linear",
+      "version": "first",
+      "weather": true,
+      "settings": {},
+      "mw": 674.9777,
+      "percent": 4.1764,
+      "bias_mw": 440.5398
+    },
+    {
+      "model": "trees",
+      "version": "first",
+      "weather": true,
+      "settings": {
+        "max_iter": 300,
+        "max_leaf_nodes": 31
+      },
+      "mw": 588.6552,
+      "percent": 3.5927,
+      "bias_mw": 457.18
+    },
+    {
+      "model": "linear",
+      "version": "second",
+      "weather": true,
+      "settings": {},
+      "mw": 593.1424,
+      "percent": 3.7482,
+      "bias_mw": -12.6257
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": true,
+      "settings": {
+        "max_iter": 300,
+        "max_leaf_nodes": 31
+      },
+      "mw": 430.0277,
+      "percent": 2.6815,
+      "bias_mw": 28.7854
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": true,
+      "settings": {
+        "max_iter": 600,
+        "max_leaf_nodes": 31
+      },
+      "mw": 422.1993,
+      "percent": 2.6294,
+      "bias_mw": 28.2037
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": true,
+      "settings": {
+        "max_iter": 600,
+        "max_leaf_nodes": 63
+      },
+      "mw": 424.1499,
+      "percent": 2.6397,
+      "bias_mw": 25.8878
+    },
+    {
+      "model": "trees",
+      "version": "second",
+      "weather": true,
+      "settings": {
+        "max_iter": 1000,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.03
+      },
+      "mw": 422.3328,
+      "percent": 2.6305,
+      "bias_mw": 25.7929
+    }
+  ],
+  "best_tree_settings": {
+    "no_weather": {
+      "max_iter": 1000,
+      "max_leaf_nodes": 31,
+      "learning_rate": 0.03
+    },
+    "weather": {
+      "max_iter": 600,
+      "max_leaf_nodes": 31
+    }
+  },
+  "test_scores": {
+    "baseline": {
+      "mw": 1197.3841,
+      "percent": 7.0475
+    },
+    "middle_first_no_weather": {
+      "mw": 1043.9583,
+      "percent": 5.9475
+    },
+    "middle_first_weather": {
+      "mw": 719.8951,
+      "percent": 4.2176
+    },
+    "linear_no_weather": {
+      "mw": 872.3888,
+      "percent": 5.1976
+    },
+    "linear_weather": {
+      "mw": 605.57,
+      "percent": 3.68
+    },
+    "trees_no_weather": {
+      "mw": 877.9373,
+      "percent": 5.1472
+    },
+    "trees_weather": {
+      "mw": 464.1428,
+      "percent": 2.7616
+    },
+    "middle_no_weather": {
+      "mw": 865.3176,
+      "percent": 5.0687
+    },
+    "middle_weather": {
+      "mw": 462.0304,
+      "percent": 2.7568
+    }
+  },
+  "range": {
+    "first_no_weather": {
+      "overall": 72.8788,
+      "hottest_20_days": 15.8333,
+      "coldest_20_days": 33.3333,
+      "holidays": 68.0556,
+      "above_range": 22.4506,
+      "below_range": 4.6705,
+      "average_width_mw": 2576.7827
+    },
+    "first_weather": {
+      "overall": 69.7613,
+      "hottest_20_days": 37.9167,
+      "coldest_20_days": 48.9583,
+      "holidays": 84.2593,
+      "above_range": 29.7248,
+      "below_range": 0.5139,
+      "average_width_mw": 1891.8618
+    },
+    "raw_no_weather": {
+      "overall": 63.7433,
+      "hottest_20_days": 26.25,
+      "coldest_20_days": 41.25,
+      "holidays": 63.4259,
+      "above_range": 20.9661,
+      "below_range": 15.2906,
+      "average_width_mw": 1885.6957
+    },
+    "raw_weather": {
+      "overall": 64.5427,
+      "hottest_20_days": 55.0,
+      "coldest_20_days": 58.75,
+      "holidays": 66.6667,
+      "above_range": 20.418,
+      "below_range": 15.0394,
+      "average_width_mw": 1053.5026
+    },
+    "no_weather": {
+      "overall": 78.737,
+      "hottest_20_days": 59.375,
+      "coldest_20_days": 63.5417,
+      "holidays": 85.1852,
+      "above_range": 12.3787,
+      "below_range": 8.8843,
+      "average_width_mw": 2666.3376
+    },
+    "weather": {
+      "overall": 78.0518,
+      "hottest_20_days": 75.4167,
+      "coldest_20_days": 74.1667,
+      "holidays": 82.4074,
+      "above_range": 13.0753,
+      "below_range": 8.8729,
+      "average_width_mw": 1433.393
+    }
+  },
+  "cost": {
+    "no_weather": {
+      "total": {
+        "baseline": 666182350.0,
+        "middle": 510784747.7353,
+        "high": 364957275.699
+      },
+      "by_ratio": [
+        {
+          "ratio": 1,
+          "baseline": 262137325.0,
+          "middle": 189439649.496,
+          "high": 310903113.7523,
+          "cheapest": "middle"
+        },
+        {
+          "ratio": 2,
+          "baseline": 396819000.0,
+          "middle": 296554682.2425,
+          "high": 328921167.7345,
+          "cheapest": "middle"
+        },
+        {
+          "ratio": 3,
+          "baseline": 531500675.0,
+          "middle": 403669714.9889,
+          "high": 346939221.7168,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 4,
+          "baseline": 666182350.0,
+          "middle": 510784747.7353,
+          "high": 364957275.699,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 5,
+          "baseline": 800864025.0,
+          "middle": 617899780.4817,
+          "high": 382975329.6812,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 6,
+          "baseline": 935545700.0,
+          "middle": 725014813.2282,
+          "high": 400993383.6634,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 8,
+          "baseline": 1204909050.0,
+          "middle": 939244878.721,
+          "high": 437029491.6279,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 10,
+          "baseline": 1474272400.0,
+          "middle": 1153474944.2139,
+          "high": 473065599.5923,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 15,
+          "baseline": 2147680775.0,
+          "middle": 1689050107.9461,
+          "high": 563155869.5035,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 20,
+          "baseline": 2821089150.0,
+          "middle": 2224625271.6782,
+          "high": 653246139.4146,
+          "cheapest": "high"
+        }
+      ]
+    },
+    "weather": {
+      "total": {
+        "baseline": 666182350.0,
+        "middle": 269120102.5,
+        "high": 192947035.6236
+      },
+      "by_ratio": [
+        {
+          "ratio": 1,
+          "baseline": 262137325.0,
+          "middle": 101150000.315,
+          "high": 165866757.4914,
+          "cheapest": "middle"
+        },
+        {
+          "ratio": 2,
+          "baseline": 396819000.0,
+          "middle": 157140034.3767,
+          "high": 174893516.8688,
+          "cheapest": "middle"
+        },
+        {
+          "ratio": 3,
+          "baseline": 531500675.0,
+          "middle": 213130068.4383,
+          "high": 183920276.2462,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 4,
+          "baseline": 666182350.0,
+          "middle": 269120102.5,
+          "high": 192947035.6236,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 5,
+          "baseline": 800864025.0,
+          "middle": 325110136.5617,
+          "high": 201973795.001,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 6,
+          "baseline": 935545700.0,
+          "middle": 381100170.6234,
+          "high": 211000554.3784,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 8,
+          "baseline": 1204909050.0,
+          "middle": 493080238.7468,
+          "high": 229054073.1332,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 10,
+          "baseline": 1474272400.0,
+          "middle": 605060306.8702,
+          "high": 247107591.8879,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 15,
+          "baseline": 2147680775.0,
+          "middle": 885010477.1786,
+          "high": 292241388.7749,
+          "cheapest": "high"
+        },
+        {
+          "ratio": 20,
+          "baseline": 2821089150.0,
+          "middle": 1164960647.487,
+          "high": 337375185.6618,
+          "cheapest": "high"
+        }
+      ]
+    }
+  },
+  "worst_days": {
+    "no_weather": [
+      {
+        "day": "2025-06-23",
+        "weekday": "Mon",
+        "average_miss_mw": 4151.4094,
+        "real_minus_guess_mw": 4151.4094,
+        "hours_inside_range_percent": 0.0,
+        "temp_low": 22.475,
+        "temp_high": 35.525,
+        "holiday": false
+      },
+      {
+        "day": "2025-06-22",
+        "weekday": "Sun",
+        "average_miss_mw": 3866.0089,
+        "real_minus_guess_mw": 3866.0089,
+        "hours_inside_range_percent": 0.0,
+        "temp_low": 23.475,
+        "temp_high": 32.975,
+        "holiday": false
+      },
+      {
+        "day": "2025-08-18",
+        "weekday": "Mon",
+        "average_miss_mw": 3677.5122,
+        "real_minus_guess_mw": -3677.5122,
+        "hours_inside_range_percent": 12.5,
+        "temp_low": 12.6,
+        "temp_high": 20.725,
+        "holiday": false
+      },
+      {
+        "day": "2025-06-24",
+        "weekday": "Tue",
+        "average_miss_mw": 3428.8024,
+        "real_minus_guess_mw": 3428.8024,
+        "hours_inside_range_percent": 4.1667,
+        "temp_low": 24.925,
+        "temp_high": 34.35,
+        "holiday": false
+      },
+      {
+        "day": "2025-07-31",
+        "weekday": "Thu",
+        "average_miss_mw": 3396.469,
+        "real_minus_guess_mw": -3396.469,
+        "hours_inside_range_percent": 29.1667,
+        "temp_low": 17.175,
+        "temp_high": 23.475,
+        "holiday": false
+      },
+      {
+        "day": "2025-07-06",
+        "weekday": "Sun",
+        "average_miss_mw": 3297.3214,
+        "real_minus_guess_mw": 3297.3214,
+        "hours_inside_range_percent": 0.0,
+        "temp_low": 22.775,
+        "temp_high": 32.925,
+        "holiday": false
+      },
+      {
+        "day": "2025-07-18",
+        "weekday": "Fri",
+        "average_miss_mw": 3158.5208,
+        "real_minus_guess_mw": -3158.5208,
+        "hours_inside_range_percent": 8.3333,
+        "temp_low": 12.85,
+        "temp_high": 23.05,
+        "holiday": false
+      },
+      {
+        "day": "2025-08-12",
+        "weekday": "Tue",
+        "average_miss_mw": 2933.4865,
+        "real_minus_guess_mw": 2933.4865,
+        "hours_inside_range_percent": 37.5,
+        "temp_low": 22.725,
+        "temp_high": 33.775,
+        "holiday": false
+      },
+      {
+        "day": "2025-07-25",
+        "weekday": "Fri",
+        "average_miss_mw": 2695.7717,
+        "real_minus_guess_mw": 2695.7717,
+        "hours_inside_range_percent": 20.8333,
+        "temp_low": 21.425,
+        "temp_high": 29.25,
+        "holiday": false
+      },
+      {
+        "day": "2025-08-19",
+        "weekday": "Tue",
+        "average_miss_mw": 2660.6433,
+        "real_minus_guess_mw": -2660.6433,
+        "hours_inside_range_percent": 58.3333,
+        "temp_low": 15.775,
+        "temp_high": 21.475,
+        "holiday": false
+      }
+    ],
+    "weather": [
+      {
+        "day": "2025-12-24",
+        "weekday": "Wed",
+        "average_miss_mw": 1880.4935,
+        "real_minus_guess_mw": -1880.4935,
+        "hours_inside_range_percent": 12.5,
+        "temp_low": -2.825,
+        "temp_high": 0.525,
+        "holiday": false
+      },
+      {
+        "day": "2025-08-04",
+        "weekday": "Mon",
+        "average_miss_mw": 1649.6673,
+        "real_minus_guess_mw": -1649.6673,
+        "hours_inside_range_percent": 54.1667,
+        "temp_low": 16.5,
+        "temp_high": 27.65,
+        "holiday": false
+      },
+      {
+        "day": "2025-06-23",
+        "weekday": "Mon",
+        "average_miss_mw": 1495.1513,
+        "real_minus_guess_mw": 1495.1513,
+        "hours_inside_range_percent": 33.3333,
+        "temp_low": 22.475,
+        "temp_high": 35.525,
+        "holiday": false
+      },
+      {
+        "day": "2025-12-15",
+        "weekday": "Mon",
+        "average_miss_mw": 1470.0694,
+        "real_minus_guess_mw": 1470.0694,
+        "hours_inside_range_percent": 8.3333,
+        "temp_low": -13.5,
+        "temp_high": -5.7,
+        "holiday": false
+      },
+      {
+        "day": "2025-12-19",
+        "weekday": "Fri",
+        "average_miss_mw": 1291.4563,
+        "real_minus_guess_mw": 1291.4563,
+        "hours_inside_range_percent": 50.0,
+        "temp_low": -4.25,
+        "temp_high": 8.275,
+        "holiday": false
+      },
+      {
+        "day": "2025-12-16",
+        "weekday": "Tue",
+        "average_miss_mw": 1219.4796,
+        "real_minus_guess_mw": 1219.4796,
+        "hours_inside_range_percent": 37.5,
+        "temp_low": -6.85,
+        "temp_high": 0.225,
+        "holiday": false
+      },
+      {
+        "day": "2025-08-02",
+        "weekday": "Sat",
+        "average_miss_mw": 1149.855,
+        "real_minus_guess_mw": -1149.855,
+        "hours_inside_range_percent": 33.3333,
+        "temp_low": 13.425,
+        "temp_high": 26.825,
+        "holiday": false
+      },
+      {
+        "day": "2025-12-13",
+        "weekday": "Sat",
+        "average_miss_mw": 1119.8749,
+        "real_minus_guess_mw": 1119.8749,
+        "hours_inside_range_percent": 4.1667,
+        "temp_low": -8.225,
+        "temp_high": -2.8,
+        "holiday": false
+      },
+      {
+        "day": "2025-12-10",
+        "weekday": "Wed",
+        "average_miss_mw": 1105.0418,
+        "real_minus_guess_mw": 1105.0418,
+        "hours_inside_range_percent": 4.1667,
+        "temp_low": -4.775,
+        "temp_high": -0.4,
+        "holiday": false
+      },
+      {
+        "day": "2025-08-03",
+        "weekday": "Sun",
+        "average_miss_mw": 1098.8719,
+        "real_minus_guess_mw": -1098.8719,
+        "hours_inside_range_percent": 41.6667,
+        "temp_low": 15.975,
+        "temp_high": 28.6,
+        "holiday": false
+      }
+    ]
+  },
+  "extra_scores": {
+    "baseline": {
+      "mw": 1114.154,
+      "percent": 6.5778
+    },
+    "middle_first_no_weather": {
+      "mw": 924.9082,
+      "percent": 5.3076
+    },
+    "middle_first_weather": {
+      "mw": 887.8907,
+      "percent": 5.2321
+    },
+    "linear_no_weather": {
+      "mw": 836.6791,
+      "percent": 4.9816
+    },
+    "linear_weather": {
+      "mw": 603.9594,
+      "percent": 3.6579
+    },
+    "trees_no_weather": {
+      "mw": 804.6419,
+      "percent": 4.7725
+    },
+    "trees_weather": {
+      "mw": 447.6474,
+      "percent": 2.6908
+    },
+    "middle_no_weather": {
+      "mw": 800.5318,
+      "percent": 4.7468
+    },
+    "middle_weather": {
+      "mw": 453.1857,
+      "percent": 2.7262
+    }
+  },
+  "extra_range": {
+    "first_no_weather": {
+      "overall": 77.1842,
+      "hottest_20_days": 31.0417,
+      "coldest_20_days": 39.375,
+      "holidays": 57.7381,
+      "above_range": 19.3851,
+      "below_range": 3.4307,
+      "average_width_mw": 2604.3305
+    },
+    "first_weather": {
+      "overall": 55.1994,
+      "hottest_20_days": 36.0417,
+      "coldest_20_days": 55.0,
+      "holidays": 50.5952,
+      "above_range": 44.5038,
+      "below_range": 0.2968,
+      "average_width_mw": 1865.6917
+    },
+    "raw_no_weather": {
+      "overall": 65.4202,
+      "hottest_20_days": 47.7083,
+      "coldest_20_days": 51.6667,
+      "holidays": 36.3095,
+      "above_range": 16.6548,
+      "below_range": 17.925,
+      "average_width_mw": 1932.9029
+    },
+    "raw_weather": {
+      "overall": 62.963,
+      "hottest_20_days": 65.2083,
+      "coldest_20_days": 67.9167,
+      "holidays": 56.5476,
+      "above_range": 18.6016,
+      "below_range": 18.4354,
+      "average_width_mw": 1038.0702
+    },
+    "no_weather": {
+      "overall": 81.2441,
+      "hottest_20_days": 56.25,
+      "coldest_20_days": 82.2917,
+      "holidays": 58.3333,
+      "above_range": 8.9506,
+      "below_range": 9.8053,
+      "average_width_mw": 2653.902
+    },
+    "weather": {
+      "overall": 81.0541,
+      "hottest_20_days": 80.8333,
+      "coldest_20_days": 93.125,
+      "holidays": 71.4286,
+      "above_range": 9.2949,
+      "below_range": 9.651,
+      "average_width_mw": 1517.6988
+    }
+  }
+}
