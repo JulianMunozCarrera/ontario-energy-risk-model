@@ -168,6 +168,8 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db
 
 I ran all four notebooks on Databricks Free Edition, on serverless compute, in December 2026. The model with weather gave the same 2025 scores as on my laptop: a 462 MW average miss (2.76%) and 78.1% of hours inside the range. The model without weather came out a little different, 857 MW instead of 865 MW. Tree models add up many small numbers, and another computer can do that in a slightly different order. Every try is logged in MLflow, and the final model is registered as `workspace.default.ontario_demand`.
 
+Then I deployed the job in `databricks.yml`. One click ran all four notebooks in order on serverless compute, in about 5 minutes. I also made a small Databricks dashboard from `notebooks/dashboard.sql`: the daily range for 2025 next to real demand, and the share of hours inside the range (78.1%).
+
 ## Where things are
 
 | File | What it does |
