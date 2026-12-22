@@ -136,7 +136,6 @@ The new range is narrower and holds more often.
 - **It does not know about days people take off anyway.** Christmas Eve and Civic Holiday are the two worst days. Adding them is the obvious next step. I did not add them after seeing the 2025 results, because that would be cheating on the test.
 - **Two cities stand in for the whole province.** Toronto counts for 75% and Ottawa for 25%. I picked those numbers by hand.
 - **The prices are made up.** The shape of the result is real, the dollars are not.
-- **Not run on Databricks yet.** The notebooks and the job are in the repo and a test runs them with a small stand in for Spark. I still have to run them on the real thing.
 
 ## Run it
 
@@ -166,6 +165,8 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db
 2. Upload the files in `data/raw` to the volume `/Volumes/workspace/default/energy_raw`.
 3. Run the notebooks in order, or deploy the job in `databricks.yml` and run it with one click.
 4. Build the dashboard from the queries in `notebooks/dashboard.sql`.
+
+I ran all four notebooks on Databricks Free Edition, on serverless compute, in December 2026. The model with weather gave the same 2025 scores as on my laptop: a 462 MW average miss (2.76%) and 78.1% of hours inside the range. The model without weather came out a little different, 857 MW instead of 865 MW. Tree models add up many small numbers, and another computer can do that in a slightly different order. Every try is logged in MLflow, and the final model is registered as `workspace.default.ontario_demand`.
 
 ## Where things are
 
