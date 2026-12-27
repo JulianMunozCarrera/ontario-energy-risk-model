@@ -184,7 +184,7 @@ Then I deployed the job in `databricks.yml`. One click ran all four notebooks in
 
 ## Why this project
 
-I worked at Brookfield Renewable as an IT Analyst in End User Services. The work was mostly hands-on, but I was always interested in the engineering, risk, and generation and optimization teams, and I would love to work with them.
+I worked at Brookfield Renewable as an IT Analyst in End User Services. The work was mostly hands on, but I was always interested in the engineering, risk, and generation and optimization teams, and I would love to work with them.
 
 Brookfield has about 800 MW of hydro in Ontario. About 490 MW of that is four stations in a row on the Mississagi River. They can store water and release it when demand is high. Water used at 3 am is not there for the 6 pm peak, so a good forecast for tomorrow helps decide when to run. The range matters too, because it shows how much water to keep in case demand comes in higher.
 
