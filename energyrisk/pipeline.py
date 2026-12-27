@@ -1,4 +1,4 @@
-"""The whole project in order. Used by scripts/run_all.py and by the notebooks."""
+# All the steps in order
 
 import numpy as np
 import pandas as pd
@@ -7,11 +7,11 @@ from . import score
 from .features import columns, make_features
 from .model import Forecaster, Range, baseline, fixed_extra, linear, rolling_extra, trees, widen_once
 
-TUNE_YEAR = 2024  # used to pick settings
-TEST_YEAR = 2025  # the main exam
-EXTRA_YEAR = 2026  # the year so far, as a second look at unseen data
+TUNE_YEAR = 2024  # for picking settings
+TEST_YEAR = 2025  # main test year
+EXTRA_YEAR = 2026  # second test, partial year
 
-# Settings tried on the tuning year. Small on purpose.
+# Tree settings to try
 TREE_TRIALS = [
     {"max_iter": 300, "max_leaf_nodes": 31},
     {"max_iter": 600, "max_leaf_nodes": 31},
@@ -20,8 +20,8 @@ TREE_TRIALS = [
 ]
 
 
+# Split by year to avoid leaking the future
 def split(table):
-    """Cut by time, never at random. A random cut would let the model see the future."""
     features = make_features(table)
     ready = features.notna().all(axis=1) & table["demand"].notna()
     features, real = features[ready], table["demand"][ready]
@@ -34,8 +34,8 @@ def split(table):
     }
 
 
+# Pick the best settings on 2024
 def tune(parts, log=None):
-    """Try each model on the tuning year. Returns all scores and the best tree settings."""
     log = log or (lambda name, settings, scores: None)
     (x_train, y_train), (x_tune, y_tune) = parts["train"], parts["tune"]
     rows = []
@@ -62,8 +62,8 @@ def tune(parts, log=None):
     return rows, best
 
 
+# Train the final models and predict
 def final_guesses(parts, best):
-    """Train once on the training years, then guess every hour after them."""
     x_train, y_train = parts["train"]
     x_new = pd.concat([parts[p][0] for p in ("tune", "test", "extra")])
     real = pd.concat([parts[p][1] for p in ("tune", "test", "extra")])
@@ -84,7 +84,7 @@ def final_guesses(parts, best):
         _keep(out, widen_once(raw, rolling_extra(raw, real)), tag)
         _keep(out, raw, f"raw_{tag}")
 
-        # The version that failed. It stays here so the README can show why.
+        # Version 1, kept for comparison
         old_names = columns(weather, first_version=True)
         old = Range(old_names, from_recent=False, **TREE_TRIALS[0]).fit(x_train, y_train).predict(x_new)
         _keep(out, widen_once(old, fixed_extra(old[is_tune], real[is_tune])), f"first_{tag}")
@@ -99,14 +99,14 @@ def _keep(out, guess, tag):
         out[f"{side}_{tag}"] = guess[side]
 
 
+# Hottest and coldest days
 def extreme_days(temp, n=20):
-    """The n hottest and n coldest days, by daily average temperature."""
     daily = temp.groupby(temp.index.normalize()).mean().sort_values()
     return daily.index[-n:], daily.index[:n]
 
 
+# How often the range held
 def range_report(out, tag):
-    """How often real demand landed inside the range: overall, and on hard days."""
     low, high = out[f"low_{tag}"], out[f"high_{tag}"]
     hot, cold = extreme_days(out["temp"])
     day = out.index.normalize()
@@ -125,8 +125,8 @@ def range_report(out, tag):
     }
 
 
+# Cost of each choice at different prices
 def cost_report(out, tag):
-    """Total cost of each choice, and how it depends on the made up prices."""
     choices = {"baseline": out["baseline"], "middle": out[f"middle_{tag}"], "high": out[f"high_{tag}"]}
     totals = {name: score.cost(out["real"], guess) for name, guess in choices.items()}
     by_ratio = []

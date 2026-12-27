@@ -1,4 +1,4 @@
-"""Small fake files in the exact shape of the real ones, so tests need no download."""
+# Fake data for the tests
 
 import pathlib
 import sys

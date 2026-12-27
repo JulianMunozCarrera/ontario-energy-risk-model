@@ -39,7 +39,7 @@ def test_short_weather_gaps_filled_and_long_ones_borrowed(raw_folder):
     a, b = weather["toronto"]["temp"][99], weather["toronto"]["temp"][103]
     assert min(a, b) <= table["temp_toronto"].iloc[101] <= max(a, b)
     gap = (table["temp_toronto"] - table["temp_ottawa"]).iloc[500:541]
-    assert gap.std() < 1e-9  # a steady offset means it came from Ottawa
+    assert gap.std() < 1e-9  # filled from Ottawa
 
 
 def test_missing_demand_is_never_invented(raw_folder):

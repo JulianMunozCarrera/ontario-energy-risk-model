@@ -37,5 +37,5 @@ displayHTML(f'<img style="max-width:100%" src="data:image/png;base64,{encoded}">
 
 # COMMAND ----------
 
-# One clean row per hour. The next notebooks read this table.
+# Save the clean hourly table
 spark.createDataFrame(table.reset_index()).write.mode("overwrite").saveAsTable("hourly")

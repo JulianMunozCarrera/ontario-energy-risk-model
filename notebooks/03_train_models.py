@@ -30,8 +30,8 @@ print({name: len(rows) for name, (rows, _) in parts.items()})
 # COMMAND ----------
 
 
+# One MLflow run per model
 def log(name, settings, scores):
-    """One MLflow run for each thing we try."""
     with mlflow.start_run(run_name=name):
         mlflow.log_params(settings)
         mlflow.log_metrics({f"tune_{key}": value for key, value in scores.items()})

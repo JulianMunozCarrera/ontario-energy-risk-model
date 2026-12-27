@@ -18,7 +18,7 @@ from energyrisk.load import check_hours, load_raw
 dbutils.widgets.text("folder", "/Volumes/workspace/default/energy_raw")
 folder = dbutils.widgets.get("folder")
 
-# No daylight time here. UTC never jumps, so Spark will not move or drop an hour.
+# UTC avoids daylight saving problems
 spark.conf.set("spark.sql.session.timeZone", "UTC")
 
 # COMMAND ----------
@@ -52,7 +52,7 @@ for number, frame in enumerate(both_cities):
 
 # COMMAND ----------
 
-# The same check in Python, which also counts blank values
+# Same check in Python, plus blanks
 display(check_hours(demand, "demand"))
 for city, frame in weather.items():
     print(city)

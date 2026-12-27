@@ -1,4 +1,4 @@
-"""Charts for the README. One look for all of them."""
+# Charts for the README
 
 import matplotlib
 
@@ -33,8 +33,8 @@ def _title(ax, text):
     ax.set_title(text, loc="left", fontsize=11, fontweight="bold", color=INK, pad=10)
 
 
+# Demand by hour, weekday, month and temperature
 def look_at_it(table, path):
-    """Four charts: by hour, by weekday, by month, and against temperature."""
     demand = table["demand"] / 1000
     wall = table.index.tz_localize("Etc/GMT+5").tz_convert("America/Toronto")
     fig, axes = plt.subplots(2, 2, figsize=(11, 7.2))
@@ -72,8 +72,8 @@ def look_at_it(table, path):
     plt.close(fig)
 
 
+# Forecast range vs real demand
 def range_chart(out, tag, first, last, path, title):
-    """The main picture: the range, the middle guess and what really happened."""
     part = out.loc[first:last]
     fig, ax = plt.subplots(figsize=(11, 4.4))
     low, high = part[f"low_{tag}"] / 1000, part[f"high_{tag}"] / 1000

@@ -1,10 +1,4 @@
-"""Download the raw data. Needs nothing but Python.
-
-    python3 scripts/get_data.py
-
-Demand comes from the IESO. Weather comes from Environment Canada.
-Files land in data/raw and are never edited after that.
-"""
+# Download demand and weather data
 
 import datetime
 import pathlib
@@ -21,11 +15,11 @@ WEATHER = (
     "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/ON/"
     "climate_hourly_ON_{station}_{year}_P1H.csv"
 )
-STATIONS = {"toronto": "6158731", "ottawa": "6106001"}  # the two big airports
+STATIONS = {"toronto": "6158731", "ottawa": "6106001"}  # airport stations
 
 
+# Download one file, use curl if SSL fails
 def fetch(url):
-    """Get one file. If Python can not check certificates, use curl instead."""
     try:
         request = urllib.request.Request(url, headers={"User-Agent": "student-project"})
         with urllib.request.urlopen(request, timeout=90) as reply:
@@ -48,7 +42,7 @@ def main():
     this_year = datetime.date.today().year
     for url, name in jobs(this_year):
         path = RAW / name
-        # This year's files still grow, so always get those again.
+        # Always refresh the current year
         if path.exists() and str(this_year) not in name:
             print(f"have   {name}")
             continue

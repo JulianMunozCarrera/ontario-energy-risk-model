@@ -69,7 +69,7 @@ with mlflow.start_run(run_name="final trees"):
         name="model",
         input_example=example,
         registered_model_name="workspace.default.ontario_demand",
-        # MLflow asks us to name the parts it does not know. We trained this model ourselves.
+        # Types MLflow needs marked as trusted
         skops_trusted_types=[
             "functools.partial",
             "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",

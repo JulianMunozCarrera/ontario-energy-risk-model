@@ -12,8 +12,8 @@ def test_one_week_ago_is_one_week_ago(table):
     assert features["demand_week"].iloc[row] == table["demand"].loc[when]
 
 
+# Future changes should not affect past features
 def test_past_columns_never_look_ahead(table):
-    """Change everything from a moment on. Nothing the model uses may move too early."""
     row = 6000
     changed = table.copy()
     changed.iloc[row:] = 999_999.0

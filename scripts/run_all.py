@@ -1,9 +1,4 @@
-"""Run the whole project and save every number the README uses.
-
-    python scripts/run_all.py
-
-Reads data/raw. Writes results/ and docs/.
-"""
+# Run everything and save the results
 
 import json
 import pathlib
@@ -24,8 +19,8 @@ TAGS = ("no_weather", "weather")
 RANGES = [prefix + tag for prefix in ("first_", "raw_", "") for tag in TAGS]
 
 
+# Round the numbers
 def clean(value):
-    """Round numbers so the saved file is easy to read."""
     if isinstance(value, dict):
         return {str(k): clean(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
@@ -59,8 +54,8 @@ def describe_worst(out, tag):
     return rows
 
 
+# Data for the demo page
 def site_data(out):
-    """The unseen year in a small file for the web page."""
     hours = out.reindex(pd.date_range(out.index[0], out.index[-1], freq="h"))
     keep = {"real": "real", "base": "baseline", "low": "low_weather", "mid": "middle_weather",
             "high": "high_weather"}  # fmt: skip

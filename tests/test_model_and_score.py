@@ -28,7 +28,7 @@ def test_average_error_by_hand():
 
 
 def test_cost_by_hand():
-    # 10 short at 100 dollars, then 20 over at 25 dollars
+    # 10 short at $100, 20 extra at $25
     assert score.cost([110, 80], [100, 100]) == 10 * 100 + 20 * 25
 
 
@@ -53,8 +53,8 @@ def test_models_beat_the_baseline_on_fake_data(table):
         assert score.average_error(parts[2021][1], guess)["mw"] < simple
 
 
+# Version 2 should handle rising demand
 def test_learning_the_change_survives_growth(table):
-    """Make the last year 2,000 MW higher. Only the second version should keep up."""
     grown = table.copy()
     grown.loc["2021", "demand"] += 2000
     parts = split(grown)
@@ -76,8 +76,8 @@ def test_range_is_in_order_and_fixed_widening_hits_the_goal(table):
     assert abs(score.inside_range(parts[2020][1], guess["low"], guess["high"]) - 80) < 1
 
 
+# Range should not react for 48 hours
 def test_rolling_widening_only_uses_old_misses(table):
-    """Change real demand from one hour on. The range may not react for 48 hours."""
     x, real = split(table)[2021]
     raw = Range(columns(True), max_iter=20).fit(*split(table)[2019]).predict(x)
     changed = real.copy()

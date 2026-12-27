@@ -1,4 +1,4 @@
-"""Every result in the README must match results.json, so the two can not drift apart."""
+# README numbers must match results.json
 
 import json
 import pathlib

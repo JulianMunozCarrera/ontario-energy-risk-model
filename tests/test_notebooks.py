@@ -1,7 +1,4 @@
-"""Run the four notebooks in order with a tiny stand in for Spark.
-
-This proves the Python in them works. It does not prove anything about Databricks itself.
-"""
+# Run the notebooks with a fake Spark
 
 import pathlib
 import sys
@@ -12,9 +9,8 @@ import pytest
 FOLDER = pathlib.Path(__file__).resolve().parent.parent / "notebooks"
 
 
+# Stores tables in a dictionary
 class FakeSpark:
-    """Keeps tables in a dictionary."""
-
     def __init__(self):
         self.tables = {}
         self.conf = types.SimpleNamespace(set=lambda key, value: None)
