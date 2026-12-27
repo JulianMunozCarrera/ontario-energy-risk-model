@@ -188,16 +188,8 @@ I worked at Brookfield Renewable as an IT Analyst in End User Services. The work
 
 Brookfield has about 800 MW of hydro in Ontario. About 490 MW of that is four stations in a row on the Mississagi River. They can store water and release it when demand is high. Water used at 3 am is not there for the 6 pm peak, so a good forecast for tomorrow helps decide when to run. The range matters too, because it shows how much water to keep in case demand comes in higher.
 
-I like using machine learning on real problems like this one, so I built this project with public Ontario data and Databricks.
-
-## How AI tools were used
-
-I planned this project phase by phase, and Claude wrote most of the code from that plan.
-
 ## Credits
 
 - Demand: [IESO hourly demand reports](https://reports-public.ieso.ca/public/Demand/)
 - Temperature: Environment and Climate Change Canada, stations Toronto Intl A and Ottawa Intl A
 - Widening a range by looking at past misses: Romano, Patterson and Candes, "Conformalized Quantile Regression" (2019)
-
-The raw data is not in this repo. `scripts/get_data.py` gets it from the source.
